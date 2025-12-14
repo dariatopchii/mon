@@ -1,0 +1,73 @@
+@page "/todos"
+@model Web.Pages.TodosModel
+
+<h2>Todos</h2>
+
+<form method="post" asp-page-handler="Logout">
+    <button type="submit">Logout</button>
+</form>
+
+<hr />
+
+<form method="post" asp-page-handler="Add">
+    <input name="NewTitle" placeholder="New todo..." />
+    <button type="submit">Add</button>
+</form>
+
+<hr />
+
+<h3>ToDo</h3>
+<table border="1" cellpadding="6">
+<tr><th>Id</th><th>Title</th><th>Actions</th></tr>
+@foreach (var t in Model.TodoItems)
+{
+<tr>
+<td>@t.Id</td>
+<td>@t.Title</td>
+<td>
+    <form method="post" asp-page-handler="Toggle" style="display:inline">
+        <input type="hidden" name="id" value="@t.Id" />
+        <button type="submit">Done</button>
+    </form>
+    <form method="post" asp-page-handler="Delete" style="display:inline">
+        <input type="hidden" name="id" value="@t.Id" />
+        <button type="submit">Delete</button>
+    </form>
+    <form method="post" asp-page-handler="Edit" style="display:inline">
+        <input type="hidden" name="EditId" value="@t.Id" />
+        <input type="text" name="EditTitle" value="@t.Title" />
+        <button type="submit">Save</button>
+    </form>
+</td>
+</tr>
+}
+</table>
+
+<hr />
+
+<h3>Done</h3>
+<table border="1" cellpadding="6">
+<tr><th>Id</th><th>Title</th><th>Actions</th></tr>
+@foreach (var t in Model.DoneItems)
+{
+<tr>
+<td>@t.Id</td>
+<td>@t.Title</td>
+<td>
+    <form method="post" asp-page-handler="Toggle" style="display:inline">
+        <input type="hidden" name="id" value="@t.Id" />
+        <button type="submit">Back</button>
+    </form>
+    <form method="post" asp-page-handler="Delete" style="display:inline">
+        <input type="hidden" name="id" value="@t.Id" />
+        <button type="submit">Delete</button>
+    </form>
+    <form method="post" asp-page-handler="Edit" style="display:inline">
+        <input type="hidden" name="EditId" value="@t.Id" />
+        <input type="text" name="EditTitle" value="@t.Title" />
+        <button type="submit">Save</button>
+    </form>
+</td>
+</tr>
+}
+</table>

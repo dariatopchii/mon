@@ -1,0 +1,13 @@
+@page "/register"
+@model Web.Pages.RegisterModel
+
+<h2>Register</h2>
+
+@if (Model.Error != null) { <p style="color:red">@Model.Error</p> }
+
+<form method="post">
+    <input name="Name" placeholder="Your name" />
+    <button type="submit">Create</button>
+</form>
+
+<p><a href="/login">Back to login</a></p>
